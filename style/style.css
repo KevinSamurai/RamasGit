@@ -1,0 +1,107 @@
+:root{
+    --bg: linear-gradient(90deg, #0f172a 0%, #0b2545 100%);
+    --accent: #ffb86b;
+    --muted: #cbd5e1;
+    --glass: rgba(255,255,255,0.04);
+    --radius: 12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+  header{
+    background:var(--bg);
+    color:var(--muted);
+    padding:18px 32px;
+    position:sticky;
+    top:0;
+    z-index:50;
+    box-shadow:0 6px 18px rgba(2,6,23,0.45);
+  }
+  header > div{
+    display:flex;align-items:center;gap:12px;justify-content:flex-start;
+  }
+  nav{
+    max-width:1200px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+  }
+  nav > div{
+    display:flex;align-items:center;gap:12px;
+  }
+  nav > div img{
+    display:block;
+    height:56px;
+    width:auto;
+    border-radius:8px;
+    background:var(--glass);
+    padding:6px;
+    box-shadow:0 4px 10px rgba(2,6,23,0.4) inset;
+  }
+  nav ul{
+    list-style:none;
+    display:flex;
+    align-items:center;
+    gap:18px;
+  }
+  nav ul li a{
+    text-decoration:none;
+    color:var(--muted);
+    font-weight:600;
+    padding:10px 14px;
+    border-radius:10px;
+    transition:all .18s ease;
+    letter-spacing:0.2px;
+    display:inline-block;
+  }
+  nav ul li a:hover{
+    transform:translateY(-2px);
+    box-shadow:0 6px 18px rgba(15,40,80,0.25);
+    color:var(--accent);
+    background:rgba(255,255,255,0.02);
+  }
+  nav ul li a.active{
+    color:#071233;
+    background:linear-gradient(90deg, var(--accent), #ffd19a);
+  }
+  header::after{
+    content:"";
+    display:block;
+    height:1px;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+    margin-top:14px;
+  }
+  @media (max-width:768px){
+    nav{
+      padding:6px 8px;
+    }
+    nav > div img{height:44px}
+    nav ul{
+      gap:8px;
+      flex-direction:column;
+      position:static;
+      background:transparent;
+      margin-top:8px;
+      width:auto;
+      align-items:flex-end;
+    }
+    nav ul li a{
+      padding:8px 10px;
+    }
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg: linear-gradient(90deg,#ffffff 0%, #f7f9fb 100%);
+      --accent:#115e59;
+      --muted:#0f172a;
+      --glass: rgba(0,0,0,0.04);
+    }
+    nav > div img{box-shadow:0 4px 10px rgba(2,6,23,0.06) inset}
+  }
+  .hide-on-desktop{display:none}
+  @media (max-width:768px){.hide-on-desktop{display:inline-block}}
+  .header--shrink{
+    padding:8px 18px !important;
+  }
+  
